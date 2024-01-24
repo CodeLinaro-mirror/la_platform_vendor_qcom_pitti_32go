@@ -57,7 +57,18 @@ VENDOR_SHELL_WHITELIST = {
     "vendor/qcom/proprietary/wlan/utils/halproxydaemon/Android.mk",
     "vendor/qcom/proprietary/wlan/utils/qsh_wifi_test/Android.mk",
 
-
+    "vendor/qcom/proprietary/camx-lib-3a/system/statsalgo/awb/build/android/Android.mk",
+    "vendor/qcom/proprietary/camx-lib-stats/system/statsalgo/aecxcontrol/build/android/Android.mk",
+    "vendor/qcom/proprietary/camx-lib-stats/system/statsalgo/af/build/android/Android.mk",
+    "vendor/qcom/proprietary/camx-lib/Android.mk",
+    "vendor/qcom/proprietary/camx-lib/test/nativetest/Android.mk",
+    "vendor/qcom/proprietary/camx/Android.mk",
+    "vendor/qcom/proprietary/camx/src/mapperutils/extformatutil/build/android/Android.mk",
+    "vendor/qcom/proprietary/chi-cdk-no-ship/Android.mk",
+    "vendor/qcom/proprietary/chi-cdk/Android.mk",
+    "vendor/qcom/proprietary/chi-cdk/api/generated/build/android/Android.mk",
+    "vendor/qcom/proprietary/chi-cdk/core/chiframework/common/build/android/Android.mk",
+    "vendor/qcom/proprietary/chi-cdk/oem/qcom/chiusecase/build/android/Android.mk",
 }
 
 VENDOR_RM_WHITELIST = {
@@ -83,7 +94,7 @@ VENDOR_FOREACH_WHITELIST = {
     "device/qcom/pitti_32go/pitti_32go.mk",
     "device/qcom/wlan/pitti/BoardConfigWlan.mk",
     "device/qcom/wlan/pitti/wlan.mk",
-    "vendor/qcom/opensource/audio-hal/primary-hal/configs/pitti/pitti.mk",
+    "vendor/qcom/opensource/audio-hal/primary-hal/configs/pitti_32go/pitti_32go.mk",
     "vendor/qcom/proprietary/android-perf-noship/profiles.mk",
     "vendor/qcom/proprietary/android-perf/profiles.mk",
     "vendor/qcom/proprietary/android-power-noship/powermodule-vendor-product.mk",
@@ -97,7 +108,7 @@ VENDOR_MACRO_WHITELIST = {
     "device/qcom/sepolicy_vndr/SEPolicy.mk",
     "hardware/qcom/display/config/display-product.mk",
     "hardware/qcom/media/product.mk",
-    "vendor/qcom/opensource/audio-hal/primary-hal/configs/pitti/pitti.mk",
+    "vendor/qcom/opensource/audio-hal/primary-hal/configs/pitti_32go/pitti_32go.mk",
     "vendor/qcom/opensource/audio-kernel/audio_kernel_modules.mk",
     "vendor/qcom/opensource/audio-kernel/audio_kernel_product_board.mk",
     "vendor/qcom/opensource/bt-kernel/bt_kernel_vendor_board.mk",

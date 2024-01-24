@@ -140,7 +140,7 @@ TARGET_USES_QMAA_OVERRIDE_BIOMETRICS := true
 TARGET_USES_QMAA_OVERRIDE_PERF := true
 TARGET_USES_QMAA_OVERRIDE_SENSORS := true
 TARGET_USES_QMAA_OVERRIDE_SYNX := true
-TARGET_USES_QMAA_OVERRIDE_SECUREMSM_TESTS := true
+TARGET_USES_QMAA_OVERRIDE_SECUREMSM_TESTS := false
 TARGET_USES_QMAA_OVERRIDE_SOTER := true
 TARGET_USES_QMAA_OVERRIDE_REMOTE_EFS := true
 TARGET_USES_QMAA_OVERRIDE_TFTP := true
@@ -197,17 +197,17 @@ TARGET_KERNEL_DLKM_ESE_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATA_OVERRIDE := true
 TARGET_KERNEL_DLKM_DISPLAY_OVERRIDE := true
 TARGET_KERNEL_DLKM_MM_DRV_OVERRIDE := true
-TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
+TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := false
 TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := true
 TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
 TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
+TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
 TARGET_KERNEL_DLKM_MMRM_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
-TARGET_KERNEL_DLKM_SYNX_OVERRIDE := true
+TARGET_KERNEL_DLKM_SYNX_OVERRIDE := false
 TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
-TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
+TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := false
 
 #####Dynamic partition Handling
 ###
@@ -415,11 +415,11 @@ DEVICE_MANIFEST_PITTI_FILES := device/qcom/pitti_32go/manifest_pitti.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
 # Enable Camera techpack with VSDK
-ifneq (,$(wildcard $(QCPATH)/chi-cdk))
-include $(QCPATH)/chi-cdk/configs/camera_techpack.mk
-else ifneq (,$(wildcard $(QCPATH)/camx/chi-cdk))
-include $(QCPATH)/camx/chi-cdk/configs/camera_techpack.mk
-endif
+#ifneq (,$(wildcard $(QCPATH)/chi-cdk))
+#include $(QCPATH)/chi-cdk/configs/camera_techpack.mk
+#else ifneq (,$(wildcard $(QCPATH)/camx/chi-cdk))
+#include $(QCPATH)/camx/chi-cdk/configs/camera_techpack.mk
+#endif
 
 #Audio DLKM
 #AUDIO_DLKM := audio_apr.ko
@@ -543,9 +543,6 @@ PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 # Add Runtime Resource Overlay package
 PRODUCT_PACKAGES += \
     FrameworksResTargetGo
- 
-PRODUCT_PACKAGES += \
-    android.hardware.cas@1.2-service-lazy
  
 PRODUCT_PACKAGES += disable_configstore
  
