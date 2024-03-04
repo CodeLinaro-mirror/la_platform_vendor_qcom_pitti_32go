@@ -568,7 +568,7 @@ PRODUCT_PACKAGES_DEBUG += thermal-test-client
 
 # Mediaserver 64 Bit enable
 PRODUCT_PROPERTY_OVERRIDES += \
-     ro.mediaserver.64b.enable=true
+     ro.mediaserver.64b.enable=false
 
 # Enable support for APEX updates
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
