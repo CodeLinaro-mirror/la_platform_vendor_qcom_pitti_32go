@@ -23,8 +23,6 @@ PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 # Enable debugfs restrictions
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
-#Enable vm support
-TARGET_ENABLE_VM_SUPPORT := true
 
 #Enable SMCI-Listeners.
 TARGET_ENABLE_SMCI_SYSLISTENER := true
@@ -186,7 +184,7 @@ TARGET_KERNEL_VERSION := 5.15
 TARGET_USES_NEW_ION := true
 
 # Disable DLKM generation until build support is available
-TARGET_KERNEL_DLKM_DISABLE := true
+TARGET_KERNEL_DLKM_DISABLE := false
 
 # Tech specific flags
 TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
@@ -201,13 +199,13 @@ TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
 TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := true
 TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
 TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
 TARGET_KERNEL_DLKM_MMRM_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
 TARGET_KERNEL_DLKM_SYNX_OVERRIDE := false
 TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
-TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := false
+TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
 
 #####Dynamic partition Handling
 ###
@@ -249,9 +247,10 @@ PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
 TARGET_DEFINES_DALVIK_HEAP := true
 
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
-$(call inherit-product, device/qcom/vendor-common/common64.mk)
+$(call inherit-product, device/qcom/vendor-common/common.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+
+PRODUCT_VENDOR_PROPERTIES += ro.zygote=zygote32
 
 # beluga settings
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -558,14 +557,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Enable Fuse Passthrough
 PRODUCT_PROPERTY_OVERRIDES += persist.sys.fuse.passthrough.enable=true
 
-# ODM ueventd.rc
-# - only for use with VM support right now
-ifeq ($(TARGET_ENABLE_VM_SUPPORT),true)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/ueventd-odm.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc
-PRODUCT_PACKAGES += vmmgr vmmgr.rc vmmgr.conf
-endif
-
-
 ##Armv9-Tests##
 PRODUCT_PACKAGES_DEBUG += bti_test_prebuilt \
                           pac_test \
@@ -577,7 +568,7 @@ PRODUCT_PACKAGES_DEBUG += thermal-test-client
 
 # Mediaserver 64 Bit enable
 PRODUCT_PROPERTY_OVERRIDES += \
-     ro.mediaserver.64b.enable=true
+     ro.mediaserver.64b.enable=false
 
 # Enable support for APEX updates
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
