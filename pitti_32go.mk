@@ -556,6 +556,9 @@ PRODUCT_PACKAGES += \
     FrameworksResTargetGo
  
 PRODUCT_PACKAGES += disable_configstore
+
+PRODUCT_COPY_FILES += \
+    device/qcom/pitti_32go/data/etc/go_managed_users_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/go_managed_users_hardware.xml
  
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
