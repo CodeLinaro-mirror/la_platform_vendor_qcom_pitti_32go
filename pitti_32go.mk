@@ -23,8 +23,6 @@ PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
 # Enable debugfs restrictions
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
-#Enable vm support
-TARGET_ENABLE_VM_SUPPORT := true
 
 #Enable SMCI-Listeners.
 TARGET_ENABLE_SMCI_SYSLISTENER := true
@@ -186,7 +184,7 @@ TARGET_KERNEL_VERSION := 5.15
 TARGET_USES_NEW_ION := true
 
 # Disable DLKM generation until build support is available
-TARGET_KERNEL_DLKM_DISABLE := true
+TARGET_KERNEL_DLKM_DISABLE := false
 
 # Tech specific flags
 TARGET_KERNEL_DLKM_AUDIO_OVERRIDE := true
@@ -201,13 +199,13 @@ TARGET_KERNEL_DLKM_SECURE_MSM_OVERRIDE := true
 TARGET_KERNEL_DLKM_THERMAL_OVERRIDE := true
 TARGET_KERNEL_DLKM_TOUCH_OVERRIDE := true
 TARGET_KERNEL_DLKM_VIDEO_OVERRIDE := true
-TARGET_KERNEL_DLKM_WLAN_OVERRIDE := false
+TARGET_KERNEL_DLKM_WLAN_OVERRIDE := true
 TARGET_KERNEL_DLKM_MMRM_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNET_OVERRIDE := true
 TARGET_KERNEL_DLKM_DATARMNETEXT_OVERRIDE := true
 TARGET_KERNEL_DLKM_SYNX_OVERRIDE := false
 TARGET_KERNEL_DLKM_DATAIPA_OVERRIDE := true
-TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := false
+TARGET_KERNEL_DLKM_FASTRPC_OVERRIDE := true
 
 #####Dynamic partition Handling
 ###
@@ -220,13 +218,15 @@ PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
 
 ifeq ($(ENABLE_AB),true)
 ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/default/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/emmc/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc
 else
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_noSysext.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 endif
 else
 ifeq ($(SYSTEMEXT_SEPARATE_PARTITION_ENABLE), true)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/default/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.default
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/emmc/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.emmc
 else
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_noSysext.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 endif
@@ -249,16 +249,27 @@ PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
 TARGET_DEFINES_DALVIK_HEAP := true
 
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
-$(call inherit-product, device/qcom/vendor-common/common64.mk)
+$(call inherit-product, device/qcom/vendor-common/common.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
+PRODUCT_VENDOR_PROPERTIES += ro.zygote=zygote32
+
 # beluga settings
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.vendor.beluga.p=0x3 \
-    ro.vendor.beluga.c=0x4800 \
-    ro.vendor.beluga.s=0x900 \
-    ro.vendor.beluga.t=0x240
+#PRODUCT_PROPERTY_OVERRIDES += \
+#    ro.vendor.beluga.p=0x3 \
+#    ro.vendor.beluga.c=0x4800 \
+#    ro.vendor.beluga.s=0x900 \
+#    ro.vendor.beluga.t=0x240
+
+
+#Product property overrides to configure the Dalvik heap
+PRODUCT_PROPERTY_OVERRIDES  += \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapsize=256m \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapminfree=512k \
+    dalvik.vm.heapmaxfree=8m
 
 ###########
 # Target naming
@@ -558,14 +569,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Enable Fuse Passthrough
 PRODUCT_PROPERTY_OVERRIDES += persist.sys.fuse.passthrough.enable=true
 
-# ODM ueventd.rc
-# - only for use with VM support right now
-ifeq ($(TARGET_ENABLE_VM_SUPPORT),true)
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/ueventd-odm.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc
-PRODUCT_PACKAGES += vmmgr vmmgr.rc vmmgr.conf
-endif
-
-
 ##Armv9-Tests##
 PRODUCT_PACKAGES_DEBUG += bti_test_prebuilt \
                           pac_test \
@@ -577,7 +580,7 @@ PRODUCT_PACKAGES_DEBUG += thermal-test-client
 
 # Mediaserver 64 Bit enable
 PRODUCT_PROPERTY_OVERRIDES += \
-     ro.mediaserver.64b.enable=true
+     ro.mediaserver.64b.enable=false
 
 # Enable support for APEX updates
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
