@@ -27,7 +27,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==========================================================================
 Changes from Qualcomm Innovation Center are provided under the following license:
-Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+Copyright (c) 2023-24 Qualcomm Innovation Center, Inc. All rights reserved.
 SPDX-License-Identifier: BSD-3-Clause-Clear
 ==========================================================================
 -->
@@ -78,11 +78,6 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
         <name>vendor.nxp.nxpnfc_aidl</name>
         <version>1</version>
         <fqname>INxpNfc/default</fqname>
-    </hal>
-    <hal format="aidl">
-        <name>android.hardware.secure_element</name>
-        <version>1</version>
-        <fqname>ISecureElement/eSE1</fqname>
     </hal>
    <!-- IMS UCE Service -->
    <hal format="hidl">
