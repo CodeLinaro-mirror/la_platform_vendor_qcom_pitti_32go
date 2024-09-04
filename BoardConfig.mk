@@ -42,19 +42,19 @@ BOARD_KERNEL_SEPARATED_DTBO := false
 # Define the Dynamic Partition sizes and groups.
 ifeq ($(ENABLE_AB), true)
     ifeq ($(ENABLE_VIRTUAL_AB), true)
-        BOARD_SUPER_PARTITION_SIZE := 6442450944
+        BOARD_SUPER_PARTITION_SIZE := 4294967296
     else
-        BOARD_SUPER_PARTITION_SIZE := 12884901888
+        BOARD_SUPER_PARTITION_SIZE := 8589934592
     endif
 else
-        BOARD_SUPER_PARTITION_SIZE := 6442450944
+        BOARD_SUPER_PARTITION_SIZE := 4294967296
 endif
 ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
     # Enable DTBO for recovery image
     BOARD_INCLUDE_RECOVERY_DTBO := true
 endif
 BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 6438256640
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 4290772992
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor vendor_dlkm system_dlkm odm
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x06400000
 
@@ -156,9 +156,6 @@ ifeq ($(TARGET_CONSOLE_ENABLED),false)
 BOARD_KERNEL_CMDLINE += qcom_geni_serial.con_enabled=0
 endif
 endif
-
-#Enabling Protected VM for AVF
-BOARD_BOOTCONFIG += androidboot.hypervisor.protected_vm.supported=true
 
 BOARD_KERNEL_CMDLINE += $(file < device/qcom/$(TARGET_BOARD_PLATFORM)-kernel/extra_cmdline)
 BOARD_BOOTCONFIG += $(file < device/qcom/$(TARGET_BOARD_PLATFORM)-kernel/extra_bootconfig)
